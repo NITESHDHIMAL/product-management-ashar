@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import './App.css'
 import Home from './pages/Home'
+import ProductView from './pages/ProductView'
 
 function App() { 
 
@@ -10,6 +11,7 @@ function App() {
     <>  
     <Routes>
       <Route path='' element={<Home/>} />
+      <Route path='/:id' element={<ProductView/>} />
     </Routes> 
     </>
   )

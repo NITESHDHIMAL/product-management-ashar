@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const AddProduct = () => {
+const AddProduct = (props) => {
 
 
   const [name, setName] = useState('')
@@ -15,10 +15,10 @@ const AddProduct = () => {
       alert('pls fill the form!')
     } else {
       alert('successfully submited')
-      localStorage.setItem('singleproduct', JSON.stringify(singleProduct)  )
-    }
-
-    console.log(singleProduct)
+      // localStorage.setItem('singleproduct', JSON.stringify(singleProduct)  )
+      props.productAdd(singleProduct);
+    } 
+    // console.log(singleProduct)
   }
 
   return (

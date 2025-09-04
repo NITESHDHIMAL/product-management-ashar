@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import AddProduct from '../components/home/AddProduct'
+import { Link } from 'react-router';
+import { MdDelete } from 'react-icons/md';
 
 const Home = () => {
 
-  const product = [
+  const initialProduct = [
     {
       name: 'Apple',
       description: 'best apple',
@@ -26,27 +28,47 @@ const Home = () => {
     },
   ]
 
+  const [product, setProduct] = useState(initialProduct);
+  const dataFromLocalStorage = JSON.parse(localStorage.getItem('products'))
 
-  // const UpdatedData = [ ...product, singledata]
+  // latest data from child 
+  const handleProductAdd = (singleProduct) => {
+    const updatedData = [singleProduct, ...product]
+    setProduct(updatedData);
+    console.log("updated data", updatedData)
+    localStorage.setItem('products', JSON.stringify(updatedData))
+  }
 
+  // all product delete 
+  const handleAllDelete = () => {
+    localStorage.clear();
+    location.reload();
+  }
 
-  const newSingledata =  localStorage.getItem('singleproduct')
+  const handleSingleDelete = (i) => { 
+    const dataFromLocalStorage = JSON.parse(localStorage.getItem('products'))
+    dataFromLocalStorage.splice(i,1)
+    localStorage.setItem('products', JSON.stringify(dataFromLocalStorage) )
+    location.reload()
+  }
 
-  
-  // console.log("newSingledata", newSingledata)
-
-  localStorage.
 
   return (
     <div>
 
-      <AddProduct/>
+      <button onClick={handleAllDelete} >All Product Delete<MdDelete /></button>
 
-      {product?.map((data) => (
-        <div>
-          <h1>{data?.name}</h1>  
+      <AddProduct productAdd={handleProductAdd} />
+
+      {/* {product?.map((data) => ( */}
+      {dataFromLocalStorage?.map((data, i) => (
+        <div key={i}>
+          <Link to={`/${i}`}> <h1>{data?.name}</h1></Link>
           <p>{data?.description}</p>
           <img src={data?.image} alt="product_image" />
+
+          <button onClick={ () => handleSingleDelete(i)} ><MdDelete/></button>
+
         </div>
       ))}
       <br />
